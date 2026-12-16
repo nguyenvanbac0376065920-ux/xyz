@@ -6,11 +6,14 @@ from src.recommend import get_history, price_stats, recommend
 from benchmark import run_benchmark
 from src.cart import load_cart_data, brute_force, branch_and_bound
 from src.agent import run_agent
+from src.bootstrap import ensure_database
 
 st.set_page_config(page_title="智慧消費品比價系統", page_icon="🛒")
 
 st.title("智慧消費品比價與優惠推薦系統")
 st.caption("Smart Price Comparison & Deal Finder")
+
+ensure_database()  # 資料庫不存在或是空的時候，自動建立模擬資料
 
 conn = get_conn()
 
